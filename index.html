@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive 3D Character</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="container">
+        <div id="scene-container"></div>
+
+        <!-- Drop zone icons -->
+        <div class="icons-container">
+            <div class="icon-zone" data-emotion="happy" id="hamburger-zone">
+                <div class="icon">🍔</div>
+                <div class="label">Hamburger</div>
+            </div>
+            <div class="icon-zone" data-emotion="crying" id="broccoli-zone">
+                <div class="icon">🥦</div>
+                <div class="label">Broccoli</div>
+            </div>
+            <div class="icon-zone" data-emotion="hearts" id="cat-zone">
+                <div class="icon">🐱</div>
+                <div class="label">Cat</div>
+            </div>
+            <div class="icon-zone" data-emotion="angry" id="book-zone">
+                <div class="icon">📚</div>
+                <div class="label">Book</div>
+            </div>
+        </div>
+
+        <div id="instructions">
+            Drag the character to different icons to see their emotions!
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
