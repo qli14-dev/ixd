@@ -3,35 +3,38 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Interactive 3D Character</title>
+    <title>ECHOES – An Interactive Journey Through Memory</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <div id="container">
         <div id="scene-container"></div>
 
-        <!-- Drop zone icons -->
-        <div class="icons-container">
-            <div class="icon-zone" data-emotion="happy" id="hamburger-zone">
-                <div class="icon">🍔</div>
-                <div class="label">Hamburger</div>
-            </div>
-            <div class="icon-zone" data-emotion="crying" id="broccoli-zone">
-                <div class="icon">🥦</div>
-                <div class="label">Broccoli</div>
-            </div>
-            <div class="icon-zone" data-emotion="hearts" id="cat-zone">
-                <div class="icon">🐱</div>
-                <div class="label">Cat</div>
-            </div>
-            <div class="icon-zone" data-emotion="angry" id="book-zone">
-                <div class="icon">📚</div>
-                <div class="label">Book</div>
-            </div>
+        <!-- Text overlay for messages -->
+        <div id="text-overlay">
+            <div id="phase-title" class="fade-text"></div>
+            <div id="phase-message" class="fade-text"></div>
+            <div id="phase-hint" class="fade-text hint"></div>
         </div>
 
+        <!-- Final messages for Phase 5 -->
+        <div id="final-messages">
+            <div class="final-message">Memories don't fade. They transform.</div>
+            <div class="final-message">And so do you.</div>
+        </div>
+
+        <!-- Instructions -->
         <div id="instructions">
-            Drag the character to different icons to see their emotions!
+            Move your cursor to explore • Stand still to remember
+        </div>
+
+        <!-- Progress indicator -->
+        <div id="phase-indicator">
+            <div class="phase-dot" data-phase="1"></div>
+            <div class="phase-dot" data-phase="2"></div>
+            <div class="phase-dot" data-phase="3"></div>
+            <div class="phase-dot" data-phase="4"></div>
+            <div class="phase-dot" data-phase="5"></div>
         </div>
     </div>
 
