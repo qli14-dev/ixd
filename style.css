@@ -5,9 +5,9 @@
 }
 
 body {
-    font-family: 'Arial', sans-serif;
+    font-family: 'Georgia', 'Times New Roman', serif;
     overflow: hidden;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: #000;
 }
 
 #container {
@@ -19,66 +19,7 @@ body {
 #scene-container {
     width: 100%;
     height: 100%;
-    cursor: grab;
-}
-
-#scene-container.dragging {
-    cursor: grabbing;
-}
-
-.icons-container {
-    position: absolute;
-    bottom: 40px;
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    gap: 30px;
-    padding: 20px;
-    background: rgba(255, 255, 255, 0.95);
-    border-radius: 20px;
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
-    backdrop-filter: blur(10px);
-}
-
-.icon-zone {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-    padding: 20px;
-    border-radius: 15px;
-    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-    transition: all 0.3s ease;
-    cursor: pointer;
-    min-width: 100px;
-}
-
-.icon-zone:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
-}
-
-.icon-zone.hover {
-    background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
-    transform: scale(1.1);
-    box-shadow: 0 15px 35px rgba(253, 203, 110, 0.4);
-}
-
-.icon {
-    font-size: 48px;
-    transition: transform 0.3s ease;
-}
-
-.icon-zone:hover .icon {
-    transform: scale(1.2) rotate(5deg);
-}
-
-.label {
-    font-size: 14px;
-    font-weight: 600;
-    color: #2d3436;
-    text-transform: uppercase;
-    letter-spacing: 1px;
+    cursor: default;
 }
 
 #instructions {
@@ -86,31 +27,66 @@ body {
     top: 30px;
     left: 50%;
     transform: translateX(-50%);
-    background: rgba(255, 255, 255, 0.95);
-    padding: 15px 30px;
-    border-radius: 25px;
+    background: rgba(0, 0, 0, 0.75);
+    padding: 20px 40px;
+    border-radius: 15px;
     font-size: 18px;
+    font-weight: 400;
+    color: #ffffff;
+    box-shadow: 0 5px 30px rgba(0, 0, 0, 0.5);
+    text-align: center;
+    line-height: 1.6;
+    max-width: 600px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Phase choice buttons */
+.phase-choices {
+    position: absolute;
+    bottom: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 30px;
+    z-index: 10;
+}
+
+.choice-button {
+    padding: 15px 35px;
+    font-size: 16px;
+    font-family: 'Georgia', 'Times New Roman', serif;
     font-weight: 600;
-    color: #2d3436;
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
-    animation: pulse 2s ease-in-out infinite;
+    color: #ffffff;
+    background: rgba(0, 0, 0, 0.7);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    text-transform: none;
+    letter-spacing: 0.5px;
 }
 
-@keyframes pulse {
-    0%, 100% {
-        transform: translateX(-50%) scale(1);
-    }
-    50% {
-        transform: translateX(-50%) scale(1.05);
-    }
+.choice-button:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.8);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(255, 255, 255, 0.2);
 }
 
-/* Loading animation */
-@keyframes float {
-    0%, 100% {
-        transform: translateY(0px);
+.choice-button:active {
+    transform: translateY(-1px);
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
     }
-    50% {
-        transform: translateY(-20px);
+    to {
+        opacity: 1;
+        transform: translateY(0);
     }
 }
